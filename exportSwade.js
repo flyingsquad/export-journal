@@ -297,8 +297,15 @@ export class ExportSwade extends ExportSys {
 				stats += actor.system.pace.ground;
 			else
 				stats += '--';
+			let extraMovement = [];
 			if (actor.system.pace.fly)
-				stats += ` (Fly: ${actor.system.pace.fly})`;
+				extraMovement.push(`Fly: ${actor.system.pace.fly}`);
+			if (actor.system.pace.burrow)
+				extraMovement.push(`Burrow: ${actor.system.pace.burrow}`);
+			if (actor.system.pace.swim)
+				extraMovement.push(`Swim: ${actor.system.pace.swim}`);
+			if (extraMovement.length > 0)
+				stats += ` (${extraMovement.join(', ')})`;
 			stats += `; <b>Parry:</b> ${actor.system.stats.parry.value}`;
 			stats += `; <b>Toughness:</b> ${actor.system.stats.toughness.value}`;
 			if (actor.system.stats.toughness.armor)

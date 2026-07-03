@@ -64,12 +64,15 @@ export class ExportSwade extends ExportSys {
 		if (type == 'power') {
 			let str = '';
 			for (const pp in actor.system.powerPoints) {
+				const maxPP = actor.system.powerPoints[pp].max;
+				if (maxPP == 0)
+					continue;
 				if (str)
 					str += ', ';
 				if (pp == 'general')
-					str += actor.system.powerPoints[pp].max;
+					str += maxPP;
 				else
-					str += `${pp}: ${actor.system.powerPoints[pp].max}`;
+					str += `${pp}: ${maxPP}`;
 			}
 			if (str)
 				ej.write(`<p class="attributes"><b>Power Points:</b> ` + str + `</p>\n`);

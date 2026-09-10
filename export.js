@@ -67,6 +67,7 @@ export class ExportJournal {
 	pageDiv = '';
 	tab = null;
 	hideSecrets = game.settings.get('export-journal', 'hidesecrets');
+	hideBio = game.settings.get('export-journal', 'hidebio');
 	printFlags = this.getPrintFlags();
 	
 	sysExporter = null;
@@ -549,6 +550,14 @@ Hooks.once('init', async function () {
 	game.settings.register('export-journal', 'hidesecrets', {
 	  name: 'Hide Secrets',
 	  hint: "If checked, information that only the GM should see will be redacted.",
+	  scope: 'world',     // "world" = sync to db, "client" = local storage
+	  config: true,       // false if you dont want it to show in module config
+	  type: Boolean,       // Number, Boolean, String, Object
+	  default: false
+	});
+	game.settings.register('export-journal', 'hidebio', {
+	  name: 'Hide Biography',
+	  hint: "If checked, the biography will be redacted.",
 	  scope: 'world',     // "world" = sync to db, "client" = local storage
 	  config: true,       // false if you dont want it to show in module config
 	  type: Boolean,       // Number, Boolean, String, Object

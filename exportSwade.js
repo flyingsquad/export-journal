@@ -292,6 +292,8 @@ export class ExportSwade extends ExportSys {
 					await this.subsection('Notes', actor.system.details.notes, depth+1);
 			}
 			if (actor.type == 'npc' || actor.type == 'character') {
+				if (actor.system.details.archetype)
+					this.write(`<p class="attributes"><b>Archetype:</b> ${actor.system.details.archetype}</p>`);
 				this.write(`<p class="attributes"><b>Rank:</b> ${actor.system.advances.rank}</p>`);
 				this.listItems(this.ej, actor, 'ancestry', 'Ancestry', depth+1);
 				this.write(`<p class="attributes"><b>Attributes:</b> Agility ${this.showDie(actor.system.attributes.agility.die)}, Smarts ${this.showDie(actor.system.attributes.smarts.die)}, Spirit ${this.showDie(actor.system.attributes.spirit.die)}, Strength ${this.showDie(actor.system.attributes.strength.die)}, Vigor ${this.showDie(actor.system.attributes.vigor.die)}</p>\n`);

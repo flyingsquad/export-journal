@@ -94,7 +94,7 @@ export class ExportSwade extends ExportSys {
 			case 'skill':
 				str += ' ' + this.showDie(it.system.die);
 				break;
-			case 'weapon': case 'power': case 'armor': case 'consumable': case 'gear':
+			case 'weapon': case 'power': case 'armor': case 'consumable': case 'gear': case 'shield':
 			case 'action':
 				let data = '';
 				for (let  j = 0; j < this.systemFields.length; j++) {
